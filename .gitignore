@@ -1,0 +1,19 @@
+# Private or unrelated local files
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+
+# Windows
+desktop.ini
+Thumbs.db
+
+# Generated files
+sim/out/
+MUJOCO_LOG.TXT
+
+# Video (kept on this computer; media/film.py remakes it)
+media/*.mp4
