@@ -1,6 +1,6 @@
 # Daredevil Bot: Specification v1.0
 
-**Status:** draft, 25 December 2026. Simulation project: nothing will be built.
+**Status:** approved 25 December 2026. Simulation project: nothing will be built.
 
 ## Goal
 
@@ -29,7 +29,7 @@ A two-legged robot with wheels for feet performs a stunt show by itself: balanci
 
 | # | Milestone | Done when |
 |---|---|---|
-| 0 | Specs agreed | SPEC.md approved |
+| 0 | Specs agreed | Done |
 | 1 | Balance | Stands for 10 seconds, takes shoves, and the physics matches the calculations |
 | 2 | Tricks and the one-leg ramp | Dances, spins and hops, and crosses the ramp with its body level within 2° |
 | 3 | Step and flip | Jumps onto a 450 mm step and flips off it, landing on its wheels |
