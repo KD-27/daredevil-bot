@@ -1,0 +1,26 @@
+name: Simulation
+on:
+  push:
+    paths: ["design.py", "sim/**", ".github/workflows/simulation.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: Physics checks, run: python sim/checks.py}
+          - {name: Twenty shows, run: python sim/show.py --try 20}
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.14"}
+      - name: Install the simulator
+        run: pip install -q numpy "mujoco>=4.2"
+      - name: Test
+        run: ${{ matrix.run }}
