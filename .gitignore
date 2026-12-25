@@ -15,5 +15,5 @@ Thumbs.db
 sim/out/
 MUJOCO_LOG.TXT
 
-# Video (kept on this computer; media/film.py remakes it)
+# Video (kept on this computer; media/film.py and media/realistic.py remake it)
 media/*.mp4

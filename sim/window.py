@@ -55,7 +55,8 @@ class Director:
             return "run-up", 2.6, h + 160, -10
         return "chase fast", 2.3, h + 14, -11
 
-    def picture(self, s, dt):
+    def aim(self, s, dt):
+        """Point the camera."""
         r = s.r
         name, far, az, el = self.choose(s)
         spot = np.array([*r.wheels[:2], .32 + .75 * (r.place[2] - .41)])
@@ -74,25 +75,28 @@ class Director:
         self.cam.distance, self.cam.azimuth, self.cam.elevation = self.view
         r.d.light_xpos[0] = r.place + [-3.5, -3, 10]            # keep the sharp shadow near the robot
         self.art.update_scene(r.d, self.cam, self.look)
+
+    def picture(self, s, dt):
+        self.aim(s, dt)
         img = cv2.cvtColor(self.art.render(), cv2.COLOR_RGB2BGR)
-        self.words(img, s)
+        write(img, *words(s))
         return img
 
-    @staticmethod
-    def words(img, s):
-        def put(text, x, y, size, thick):
-            for colour, off in (((25, 25, 25), 2), ((255, 255, 255), 0)):
-                cv2.putText(img, text, (x + off, y + off), cv2.FONT_HERSHEY_DUPLEX, size, colour, thick, cv2.LINE_AA)
-        r = s.r
-        if r.crashed:
-            put("Crashed!", 40, 80, 1.6, 2)
-        elif s.title:
-            put(s.title, 40, 80, 1.6, 2)
-        if s.scene == "curves":
-            v = math.hypot(*r.d.qvel[:2])
-            put(f"{v * 3.6:.0f} km/h   lean {abs(math.degrees(r.bank)):.0f} deg", 40, 120, .8, 1)
-        if slow(s) < 1:
-            put("slow motion", 40, 120, .8, 1)
+
+def words(s):
+    """The big and the small line of text for this moment."""
+    r, small = s.r, ""
+    if s.scene == "curves":
+        small = f"{math.hypot(*r.d.qvel[:2]) * 3.6:.0f} km/h   lean {abs(math.degrees(r.bank)):.0f} deg"
+    if slow(s) < 1:
+        small = "slow motion"
+    return "Crashed!" if r.crashed else s.title, small
+
+
+def write(img, big, small):
+    for text, y, size, thick in ((big, 80, 1.6, 2), (small, 120, .8, 1)):
+        for colour, off in (((25, 25, 25), 2), ((255, 255, 255), 0)):
+            cv2.putText(img, text, (40 + off, y + off), cv2.FONT_HERSHEY_DUPLEX, size, colour, thick, cv2.LINE_AA)
 
 
 def slow(s):
