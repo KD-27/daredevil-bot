@@ -51,4 +51,4 @@ The [simulation page](sim/README.md) explains the numbers.
 
 `practise.py` takes about a minute and prints the best jump it finds. Copy its numbers into `STEP` or `BACK` in `sim\show.py`.
 
-To remake the video, run `media\film.py`.
+To remake the video, run `media\film.py`. The realistic version is drawn in Blender 5.3 and takes over an hour: the three steps are at the top of `media\realistic.py`.

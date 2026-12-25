@@ -29,7 +29,7 @@ A two-legged robot with wheels for feet. It balances, dances, hops, jumps onto a
 | Folder | Contents |
 |---|---|
 | `sim/` | MuJoCo simulation, robot control and tests |
-| `media/` | Pictures and the video script |
+| `media/` | Pictures and the video scripts |
 
 [`design.py`](design.py) holds every dimension, weight and motor limit.
 
